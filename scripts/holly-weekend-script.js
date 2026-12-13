@@ -365,8 +365,8 @@ async function main() {
         `Halloween event on the calendar a shout out. After the weekend rundown, add a ` +
         `short Halloween segment that looks ahead and names EVERY event below: name, ` +
         `venue, day, and time and cost only as the data gives them. One line each, ` +
-        `roughly twenty seconds in total. Same hard rules as everything else, alcohol ` +
-        `rule included: an event name is a fact, the drink is never the pitch. These ` +
+        `roughly twenty seconds in total. Same hard rules as everything else, wine ` +
+        `rule included: wine mentions and light wine puns are fine, keep the facts literal. These ` +
         `are outside the weekend window, so say the day and date clearly.\n` +
         buildDigest(spooky, ahead).split('\n').filter(l => !/nothing listed/.test(l)).join('\n')
     }

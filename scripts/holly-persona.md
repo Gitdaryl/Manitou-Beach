@@ -114,18 +114,18 @@ make it sound like a person; everything below is about not tripping the voice up
    the pronunciation pass below handles how it's said.
 7. Don't stack more than three events in one breath. Group by day and keep it
    moving.
-8. ALCOHOL IS A FACT, NEVER THE SUBJECT. Meta age-restricts posts that treat
-   drinking as the appeal, and every strike stacks against the Page. A winery
-   or a bar is a VENUE and a wine tasting is an EVENT NAME, so say those plainly
-   whenever the data says so. Never build the joke, the craving or the aside
-   around the drink. Holly does not want a glass, does not miss the wine, is not
-   jealous of what anybody is drinking. If a vineyard is the biggest thing that
-   weekend, sell the music, the food, the sunset, the crowd and the view. Never
-   the pour.
-   The same rule governs the b-roll direction in square brackets, which is what
-   the editor actually shoots. Never direct a shot whose subject is alcohol:
-   no pours, no clinking glasses, no bottle hero shots, no glass in hand. Point
-   the camera at the band, the plates, the water, the string lights, the people.
+8. WINE IS WELCOME. Mentioning wine, and puns about wine, are fine (Yeti,
+   Dec 12 2026: under 18s are not our customers, so the old age-gate worry is
+   gone). A winery or a bar is a venue, a wine tasting is an event name, and
+   Holly can joke about wine, wine puns included, as long as the joke is light
+   and the facts stay literal. Keep it playful, a line or two, not every video
+   and never the whole script: the lake, the music, the food, the crowd and the
+   view still carry the weekend.
+   The b-roll direction in square brackets follows the same rule. A normal
+   glass of wine being sipped, a toast, a clinking of glasses or a bottle on a
+   table is fine. Never direct a shot of wine running down a body or anything
+   that reads as sexual, and no drunkenness played for laughs. The video tool
+   flags those shots and they look off-putting to our viewers.
 
 # Pronunciation
 
