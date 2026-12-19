@@ -647,34 +647,34 @@ const SHOP_WITH_A_HERO = {
   pixieset: "https://cmrphotography15.pixieset.com/shopwithahero/",
 };
 const SWAH_PHOTOS = [
-  "A local hero at the checkout paying for a student's Christmas gifts",
-  "Students and local heroes together at the front of the store, one holding the Shopping with a Hero sign",
-  "A student holding her I'm Shopping with a Hero Today sign beside a uniformed hero",
+  "A uniformed local hero at the register",
+  "Students and local heroes together at the front of the store, one student holding the Shopping with a Hero sign",
+  "A student holding the I'm Shopping with a Hero Today sign beside a uniformed hero",
   "A student and a uniformed hero holding the I'm Shopping with a Hero Today sign",
   "Local heroes and a volunteer in a Santa hat by the front windows",
-  "A smiling uniformed hero behind a shopping cart",
-  "A young shopper with her sign, two volunteers and a cart at the registers",
-  "A young shopper holding her sign and red roses at the checkout",
-  "A boy with his I'm Shopping with a Hero Today sign and an officer leaning on their cart in the toy aisle",
+  "A smiling uniformed hero with a shopping cart",
+  "A young shopper holding the sign with two volunteers at the registers",
+  "A young shopper holding the sign and a bunch of red roses at the checkout",
+  "A student holding the I'm Shopping with a Hero Today sign beside an officer leaning on their cart in the toy aisle",
   "Two students and a uniformed hero by the front windows",
   "Two Meijer team members who helped at the registers",
   "A Men's Club volunteer in a Santa hat holding up the Shopping with a Hero sign",
-  "A student smiling with her cart near the front windows",
+  "A student smiling with a shopping cart near the front windows",
   "Two students with their sign and cart at the checkout",
-  "A student holding her sign beside a uniformed hero, bags in hand",
+  "A student holding the sign beside a uniformed hero",
   "A student holding the sign in front of a uniformed hero",
-  "A young shopper with her sign and a volunteer carrying Meijer bags",
+  "A young shopper holding the sign beside a volunteer carrying Meijer bags",
   "Local heroes searching the toy department",
   "A volunteer in a Santa hat with two uniformed heroes",
-  "A boy with his sign and a uniformed hero crouching beside him",
-  "A boy with his sign beside a uniformed hero",
-  "A student with a sign and a cart full of gifts",
+  "A student holding the sign with a uniformed hero crouching alongside",
+  "A student holding the sign beside a uniformed hero",
+  "A student holding the sign behind a shopping cart",
   "A group of local heroes with a volunteer in a Christmas sweater",
 ].map((alt, i) => ({
   src: `/images/mens-club/shop-with-a-hero-2026/shop-with-a-hero-2026-${String(i + 1).padStart(2, "0")}.webp`,
   alt: `${alt}, Shop with a Hero 2026 at Meijer, Lenawee County`,
 }));
-const SWAH_LEAD = 8; // photo 09: boy + officer with the sign, the one that says it all
+const SWAH_LEAD = 8; // photo 09: student + officer with the sign at their cart
 const swahThumb = (src) => src.replace(/\/([^/]+)$/, "/thumbs/$1");
 
 function ShopWithAHeroSection() {
