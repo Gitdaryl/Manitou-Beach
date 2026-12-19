@@ -732,7 +732,7 @@ function ShopWithAHeroSection() {
                 The day before, the club did its Toys for Tots shopping at Meijer: <strong style={{ color: C.text }}>$10,522.59</strong> in toys and goodies, with $1,546.93 saved thanks to Santa Bucks, mPerks and sales.
               </p>
               <p style={p}>
-                A big thank you to the Meijer team for all your help, especially Lisa, Nikki, Kortney and Liz. So proud of what the Men's Club does for local families. Merry Christmas!
+                A big thank you to the Meijer team for all your help, especially Lisa, Nikki, Kortnie and Liz. So proud of what the Men's Club does for local families. Merry Christmas!
               </p>
               <div style={{ fontFamily: "'Caveat', cursive", fontSize: 26, color: C.sunset, marginBottom: 22 }}>
                 The Devils Lake & Round Lake Men's Club
