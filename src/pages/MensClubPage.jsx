@@ -6,6 +6,7 @@ import { C } from '../data/config';
 import { MENS_CLUB_YEARLY_SPONSORS } from '../data/mensClubSponsors';
 import SEOHead from '../components/SEOHead';
 import EventPhotoWall from '../components/EventPhotoWall';
+import { Lightbox } from '../components/PhotoGallery';
 
 // ============================================================
 // 🏛️  MEN'S CLUB PAGE (/mens-club)
@@ -302,6 +303,16 @@ function MensClubHero() {
               }}>
                 Follow on Facebook
               </a>
+              {Date.now() < SHOP_WITH_A_HERO.spotlightUntil.getTime() && (
+                <a href="#shop-with-a-hero" className="btn-animated" style={{
+                  display: "inline-flex", alignItems: "center", gap: 8,
+                  padding: "12px 28px", borderRadius: 8,
+                  background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", color: C.cream,
+                  fontFamily: "'Libre Franklin', sans-serif", fontSize: 15, fontWeight: 600, letterSpacing: 0.5, textDecoration: "none",
+                }}>
+                  Shop with a Hero Photos
+                </a>
+              )}
               <a href="#mens-club-events" className="btn-animated" style={{
                 display: "inline-flex", alignItems: "center", gap: 8,
                 padding: "12px 28px", borderRadius: 8,
@@ -625,6 +636,164 @@ function MensClubEventsSection() {
   );
 }
 
+// --- Shop with a Hero 2026 ---
+// Saturday Dec 12 2026 at Meijer. Recap text is from the club's own Facebook post (Dec 18).
+// Photos: the club's 23 Facebook photos, colour/contrast graded only (no AI regeneration).
+// Kids' names and schools from the FB captions are deliberately left off this public page.
+// Source + graded masters: ~/MB-Assets/_Mens-Club/2026-12-18-shop-with-a-hero
+const SHOP_WITH_A_HERO = {
+  // hero button points here until the end of January, then the section just lives on the page
+  spotlightUntil: new Date("2027-02-01T00:00:00-05:00"),
+  pixieset: "https://cmrphotography15.pixieset.com/shopwithahero/",
+};
+const SWAH_PHOTOS = [
+  "A local hero at the checkout paying for a student's Christmas gifts",
+  "Students and local heroes together at the front of the store, one holding the Shopping with a Hero sign",
+  "A student holding her I'm Shopping with a Hero Today sign beside a uniformed hero",
+  "A student and a uniformed hero holding the I'm Shopping with a Hero Today sign",
+  "Local heroes and a volunteer in a Santa hat by the front windows",
+  "A smiling uniformed hero behind a shopping cart",
+  "A young shopper with her sign, two volunteers and a cart at the registers",
+  "A young shopper holding her sign and red roses at the checkout",
+  "A boy with his I'm Shopping with a Hero Today sign and an officer leaning on their cart in the toy aisle",
+  "Two students and a uniformed hero by the front windows",
+  "Two Meijer team members who helped at the registers",
+  "A Men's Club volunteer in a Santa hat holding up the Shopping with a Hero sign",
+  "A student smiling with her cart near the front windows",
+  "Two students with their sign and cart at the checkout",
+  "A student holding her sign beside a uniformed hero, bags in hand",
+  "A student holding the sign in front of a uniformed hero",
+  "A young shopper with her sign and a volunteer carrying Meijer bags",
+  "Local heroes searching the toy department",
+  "A volunteer in a Santa hat with two uniformed heroes",
+  "A boy with his sign and a uniformed hero crouching beside him",
+  "A boy with his sign beside a uniformed hero",
+  "A student with a sign and a cart full of gifts",
+  "A group of local heroes with a volunteer in a Christmas sweater",
+].map((alt, i) => ({
+  src: `/images/mens-club/shop-with-a-hero-2026/shop-with-a-hero-2026-${String(i + 1).padStart(2, "0")}.webp`,
+  alt: `${alt}, Shop with a Hero 2026 at Meijer, Lenawee County`,
+}));
+const SWAH_LEAD = 8; // photo 09: boy + officer with the sign, the one that says it all
+const swahThumb = (src) => src.replace(/\/([^/]+)$/, "/thumbs/$1");
+
+function ShopWithAHeroSection() {
+  const [open, setOpen] = useState(null); // index | null
+
+  // Deep link ?hero=NN opens that photo. Uses its own key so it never collides with the
+  // crowd photo wall's ?photo= links on this page (middleware resolves those).
+  useEffect(() => {
+    const m = new URLSearchParams(window.location.search).get("hero")?.match(/^(\d{1,2})$/);
+    if (!m) return;
+    const idx = Number(m[1]) - 1;
+    if (idx >= 0 && idx < SWAH_PHOTOS.length) setOpen(idx);
+  }, []);
+  useEffect(() => {
+    if (open !== null) {
+      window.history.replaceState(null, "", `${window.location.pathname}?hero=${String(open + 1).padStart(2, "0")}`);
+    } else if (window.location.search.includes("hero=")) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, [open]);
+
+  const lead = SWAH_PHOTOS[SWAH_LEAD];
+  const p = { fontSize: 15, color: C.textLight, lineHeight: 1.75, margin: "0 0 14px 0" };
+
+  return (
+    <section id="shop-with-a-hero" style={{ background: C.cream, padding: "80px 24px", scrollMarginTop: 80 }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+        <FadeIn>
+          <div style={{ textAlign: "center", marginBottom: 40 }}>
+            <SectionLabel>Thank You</SectionLabel>
+            <SectionTitle center>Shop with a Hero 2026</SectionTitle>
+          </div>
+        </FadeIn>
+
+        <FadeIn>
+          <div className="mobile-col-1" style={{
+            display: "grid", gridTemplateColumns: "1fr 1.1fr", gap: 0,
+            background: C.warmWhite, border: `1px solid ${C.sand}`, borderRadius: 20, overflow: "hidden", marginBottom: 48,
+          }}>
+            <button onClick={() => setOpen(SWAH_LEAD)} aria-label="Open the Shop with a Hero photos" style={{ padding: 0, border: "none", background: C.sand, cursor: "pointer", lineHeight: 0 }}>
+              <img src={lead.src} alt={lead.alt} style={{ width: "100%", height: "100%", maxHeight: 560, objectFit: "cover", display: "block" }} />
+            </button>
+            <div style={{ padding: "40px 40px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+              <div style={{
+                display: "inline-flex", alignItems: "center", gap: 8, width: "fit-content",
+                background: `${C.sunset}18`, border: `1px solid ${C.sunset}45`, borderRadius: 6, padding: "6px 14px", marginBottom: 20,
+                fontFamily: "'Libre Franklin', sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: 2.5, textTransform: "uppercase", color: C.sunset,
+              }}>
+                Saturday, December 12, 2026 · Meijer
+              </div>
+              <p style={p}>
+                What a weekend. On Saturday, <strong style={{ color: C.text }}>44 students</strong> from the Addison, Onsted and Hudson schools went Christmas shopping at Meijer with local heroes from law enforcement and first responders.
+              </p>
+              <p style={p}>
+                The day before, the club did its Toys for Tots shopping at Meijer: <strong style={{ color: C.text }}>$10,522.59</strong> in toys and goodies, with $1,546.93 saved thanks to Santa Bucks, mPerks and sales.
+              </p>
+              <p style={p}>
+                A big thank you to the Meijer team for all your help, especially Lisa, Nikki, Kortney and Liz. So proud of what the Men's Club does for local families. Merry Christmas!
+              </p>
+              <div style={{ fontFamily: "'Caveat', cursive", fontSize: 26, color: C.sunset, marginBottom: 22 }}>
+                The Devils Lake & Round Lake Men's Club
+              </div>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <a href="#swah-photos" className="btn-animated" style={{
+                  display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", borderRadius: 8,
+                  background: C.sunset, color: C.cream, textDecoration: "none",
+                  fontFamily: "'Libre Franklin', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: 0.5,
+                }}>
+                  See all {SWAH_PHOTOS.length} photos ↓
+                </a>
+                <a href={SHOP_WITH_A_HERO.pixieset} target="_blank" rel="noopener noreferrer" className="btn-animated" style={{
+                  display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", borderRadius: 8,
+                  background: "transparent", border: `1px solid ${C.sand}`, color: C.text, textDecoration: "none",
+                  fontFamily: "'Libre Franklin', sans-serif", fontSize: 13, fontWeight: 600, letterSpacing: 0.5,
+                }}>
+                  Full gallery by CMR Photography ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+
+        {/* Masonry: every photo keeps its own shape, so no heads or signs get cropped */}
+        <div id="swah-photos" style={{ columnWidth: 240, columnGap: 10, scrollMarginTop: 80 }}>
+          {SWAH_PHOTOS.map((ph, i) => (
+            <FadeIn key={ph.src} delay={Math.min(i, 8) * 30} direction="scale" style={{ breakInside: "avoid", WebkitColumnBreakInside: "avoid", marginBottom: 10 }}>
+              <div onClick={() => setOpen(i)} style={{ borderRadius: 10, overflow: "hidden", cursor: "pointer", background: C.warmWhite, lineHeight: 0 }}>
+                <img
+                  src={swahThumb(ph.src)}
+                  alt={ph.alt}
+                  loading="lazy"
+                  style={{ width: "100%", height: "auto", display: "block", transition: "transform 0.35s ease" }}
+                  onMouseEnter={e => e.currentTarget.style.transform = "scale(1.04)"}
+                  onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+                />
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+        <p style={{ fontSize: 13, color: C.textMuted, textAlign: "center", margin: "18px 0 0 0" }}>
+          Photos shared by the Devils Lake & Round Lake Men's Club.
+        </p>
+
+        {open !== null && (
+          <Lightbox
+            photos={SWAH_PHOTOS.map(ph => ph.src)}
+            index={open}
+            setIndex={setOpen}
+            onClose={() => setOpen(null)}
+            title="Shop with a Hero 2026"
+            shareUrl={`${typeof window !== "undefined" ? window.location.origin : ""}/mens-club?hero=${String(open + 1).padStart(2, "0")}`}
+            shareText="44 local kids went Christmas shopping with local heroes at Shop with a Hero 2026, with the Devils Lake & Round Lake Men's Club. See the photos:"
+          />
+        )}
+      </div>
+    </section>
+  );
+}
+
 function MensClubGallerySection() {
   // Gallery photos - add image paths here as they become available
   const galleryPhotos = [
@@ -885,6 +1054,7 @@ export default function MensClubPage() {
       <DiagonalDivider topColor={C.warmWhite} bottomColor={C.dusk} />
       <MensClubEventsSection />
       <WaveDivider topColor={C.dusk} bottomColor={C.cream} flip />
+      <ShopWithAHeroSection />
       <EventPhotoWall slug="mens-club" title="Men's Club" />
       <MensClubGallerySection />
       <MensClubSponsorWall />
